@@ -102,6 +102,7 @@ messages:
   invalid-text: '<red>Use a single nonempty line of up to %max% characters. Control characters and arbitrary tags are not allowed.'
   glyph-unavailable: '<red>That glyph is unavailable or you lack its Nexo permission.'
   signed-success: '<green>Item signed!'
+  signed-pot: '<#FFF6E0>Use an <#FFCF1F>unsigned plant<#FFF6E0> instead. A flower pot would erase this signature.'
   already-signed: '<red>This item is already signed by %player%.'
   tracker-applied: '<green>Tracker %stat_name% applied!'
   tracker-already-exists: '<red>This item already has a tracker.'

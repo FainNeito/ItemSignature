@@ -4,7 +4,7 @@ Kotlin plugin for **Paper/Leaf 1.21.11, Java 21+**. Adds confirmed permanent cre
 
 ## Install
 
-1. Put the merged release `EnthusiaSignature-1.3.4.jar` in your server's `plugins` folder. Replace the previous plugin JAR first; never run multiple builds together. Do not use the `original-` JAR. Feature-branch JARs are local test artifacts until merged.
+1. Put the merged release `EnthusiaSignature-1.3.7.jar` in your server's `plugins` folder. Replace the previous plugin JAR first; never run multiple builds together. Do not use the `original-` JAR. Feature-branch JARs are local test artifacts until merged.
 2. Restart the server. On first startup, an existing `plugins/ItemSignature/config.yml` is copied to `plugins/EnthusiaSignature/config.yml` if the new file is absent. The old file remains untouched. Edit the new file and use `/enthusiasignature reload`.
 3. Optionally install Nexo and distribute its resource pack. Configure the glyph IDs below to match your pack.
 
@@ -166,3 +166,6 @@ Remove the old ItemSignature JAR and install `EnthusiaSignature-1.1.1.jar`. Keep
 See [the Halloween Nexo integration](resourcepack/halloween/README.md) for the fifteen icons, collision-checked preparation, permissions and signature examples. These glyphs are excluded from guild emoji selection; no plugin upgrade is required.
 
 Configuration updates: startup and `/esign reload` persist missing packaged settings and refresh recognized obsolete stock tracker help. Explicit custom settings/messages stay intact. Updates validate before writing and back up the prior config as `config.yml.bak`; unchanged reloads do not rewrite files. The legacy `ItemSignature/config.yml` remains untouched.
+
+### Signed plants
+An ordinary Minecraft flower pot stores only the plant type. To protect a permanent signature, placing a signed plant in a vanilla pot is declined with the configured `messages.signed-pot` notice. The signed plant stays in the player's hand. Use an unsigned plant for decoration. This prevents new losses but cannot recover data already discarded. Normal removal, ordinary potting and non-pot interactions are unchanged.

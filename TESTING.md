@@ -31,3 +31,8 @@ Automated tests simulate Paper with MockBukkit; they do not replace real-client 
 20. Repeat new tracker actions on a real Diary and an EnthusiaLoreItems item, exercise that plugin's own canonical refresh, and verify signatures, custom lore, identity, models and item ownership. Tracker removal stays disabled by default; when enabled, it discards distance fractions as well as counts and only works for the recorded placer.
 
 Performance acceptance for 1.3.6: on staging with the intended Paper runtime, exercise many signed tracked boots/elytras plus mining/combat and capture a comparable Spark profile during busy play. Verify live stat lore, item swaps/transfers, external lore edits, reload, restart persistence and corrupt-data rejection. Unit operation-budget and 32-item workload tests establish reduced duplicate reads and bounded immutable decoding; they do not establish a server TPS gain or eliminate per-action lore redraw cost.
+
+## Flower pot regression
+- Sign and confirm one named poppy in survival. Check that using it on an empty flower pot leaves the same poppy in its original hand with the full components, the pot empty and one private warning. Repeat in the off hand with a sapling, then after reload and server save/restart.
+- Confirm an earlier protection denial gives no second message. Try the same pot with an unsigned plant, remove it, and try breaking it. Only the ordinary drops should exist. Repeat with a hopper below the pot and after an explosion; never mint another signed stack.
+- A third-party mechanic that skips Paper's flower-pot manipulation event needs separate verification.

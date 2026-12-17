@@ -250,3 +250,16 @@ REQ-001 through REQ-012 are implemented before SPEAR adoption. Baseline: 33 pass
   Acceptance: one metadata read per increment, immutable cached stable lore, bounded eviction and bypass for large inputs, rotation-only events skip equipment, existing count/remainder/ownership/corruption/lore tests pass. No async Bukkit access or queued counter state.
 
   Validation: baseline focused suite failed three performance contracts (200 metadata reads for 100 increments; no stable decoded reuse; rotation read equipment). All five performance tests now pass, including character/entry-budget eviction, oversized bypass, mutation/corruption rejection and 32 signed items with 1280 distance updates. Full clean verify passes 95 tests, zero failures/errors/skips, including LayerRulesTest. EARS passes. This establishes operation reduction and preserved semantics, not production TPS gains; no production upload or activation performed.
+
+- [x] **TDD-021** - Guard signed plants before vanilla pot conversion.
+  Tag: TDD
+  References: REQ-006, REQ-009, REQ-012, REQ-038; docs/implementation.md#infrastructure
+  Acceptance: a signed plant retains the original item and gets one warning; damaged signatures fail closed; unsigned plants, imitation lore, prior cancellation and removals are untouched. No world-coordinate restoration or extra drops.
+  Evidence:
+  - io.papermc.paper.event.player.PlayerFlowerPotManipulateEvent: Paper 1.21.11 API javap and https://jd.papermc.io/paper/26.3/io/papermc/paper/event/player/PlayerFlowerPotManipulateEvent.html. Leaf 26.3 FlowerPotBlock.useItemOn calls the event with a copy before setBlockAndUpdate and consume; useWithoutItem returns a new stack, not the event copy.
+  - Leaf 26.3 local protocol test with the original 1.3.6 package returned unsigned poppies on removal, break, destroy and explosion. ItemData.validate defines the signature fields; ItemSignaturePlugin.message uses the active configured renderer.
+  - SigningFlowTest, ItemSignatureTest and TrackingListenerTest exercise net.enthusia.itemsignature.infrastructure.*, org.bukkit.Material, org.bukkit.inventory.ItemStack, org.bukkit.GameMode, net.kyori.adventure.text.Component, org.junit.jupiter.api.*, org.junit.jupiter.api.Assertions.*, org.mockbukkit.mockbukkit.MockBukkit, org.mockbukkit.mockbukkit.ServerMock, org.mockbukkit.mockbukkit.entity.PlayerMock. TrackingListener.kt provides org.bukkit.event.EventHandler, org.bukkit.event.EventPriority and org.bukkit.event.Listener.
+  - ItemData.kt verifies org.bukkit.NamespacedKey and org.bukkit.persistence.PersistentDataType for an unrelated custom PDC test field.
+  - org.bukkit.entity.Player: existing ItemSignaturePlugin message recipient; the event supplies its actor and exact placement stack.
+  - pom.xml, README.md, .github/workflows/build.yml: package 1.3.7; upload the versioned release artifact rather than a stale fixed 1.3.3 path, failing CI if the file is absent.
+  Validation: FlowerPotTest was red with 3 failed behavioral assertions, then all 5 passed. Clean verify: 100 tests (including the 3 architecture checks); 9 offline asset tests; 23 private Leaf checks over two boots. See docs/verification.md.
