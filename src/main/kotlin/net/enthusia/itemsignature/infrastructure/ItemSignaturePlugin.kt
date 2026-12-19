@@ -59,6 +59,7 @@ open class ItemSignaturePlugin : JavaPlugin() {
         }
         listOf("sign", "track", "itemsignature", "enthusiasignature").forEach { getCommand(it)!!.setExecutor(this) }
         server.commandMap.register("itemsignature", getCommand("sign")!!)
+        server.pluginManager.registerEvents(FlowerPotGuard { message(it, "signed-pot") }, this)
         server.pluginManager.registerEvents(TrackingListener { service }, this)
         server.pluginManager.registerEvents(EquipmentTrackingListener(this) { service }, this)
         server.pluginManager.registerEvents(DistanceTrackingListener { service }, this)

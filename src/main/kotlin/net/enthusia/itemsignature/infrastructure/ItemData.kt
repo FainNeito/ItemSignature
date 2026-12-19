@@ -33,12 +33,20 @@ object ItemData {
     }
     fun setLines(meta: ItemMeta, name: String, lines: List<Component>) = set(meta, name, lines.joinToString("\n", transform = json::serialize))
 
+    private val signatureKeys = listOf("signer_uuid", "signer_name", "signed_at", "signature").map(::key)
+
+    /** Even partial or wrongly typed markers must not be silently discarded. Never infer identity from lore. */
+    fun hasSignatureData(meta: ItemMeta): Boolean {
+        val pdc = meta.persistentDataContainer
+        return signatureKeys.any { pdc.has(it) }
+    }
+
     fun validate(meta: ItemMeta) {
         val pdc = meta.persistentDataContainer
         val ours = pdc.keys.any { it.namespace == "itemsignature" }
         if (!ours) return
         if (number(meta, "version") !in listOf(1L, 2L)) throw InputFailure("data-error")
-        val signed = listOf("signer_uuid", "signer_name", "signed_at", "signature").map { pdc.has(key(it)) }
+        val signed = signatureKeys.map { pdc.has(it) }
         if (signed.any { it } && !signed.all { it }) throw InputFailure("data-error")
         if (signed.all { it }) {
             read { java.util.UUID.fromString(string(meta, "signer_uuid")) }

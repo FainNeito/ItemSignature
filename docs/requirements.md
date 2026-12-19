@@ -120,3 +120,6 @@ WHEN configuration is loaded on startup or reload THE SYSTEM SHALL persist missi
 WHEN a tracked action updates an item THE SYSTEM SHALL use at most one ItemMeta snapshot, reuse bounded immutable decoded signature and editable-lore snapshots, persist counters and fractional distance immediately, and preserve ownership, protection, validation, external lore and real-time rendering semantics.
 
 IF a movement event adds no eligible distance THEN THE SYSTEM SHALL avoid reading the equipped item metadata.
+
+### REQ-038 - Prevent loss in vanilla flower pots
+WHEN an item with signature data would enter a vanilla flower pot THE SYSTEM SHALL prevent lossy conversion without consuming the item, creating a second item or overriding earlier protection decisions; leave plain items and existing removals alone.
